@@ -4,12 +4,21 @@ let envIsMiniProgram = false;
 let envPromise = null;
 
 function getMiniProgram() {
-  if (typeof window === "undefined") return null;
-  const wxObj = window.wx;
-  if (!wxObj || !wxObj.miniProgram) return null;
-  return wxObj.miniProgram;
+  if (typeof window === 'undefined') {
+    return null;
+  }
+  if (window.__WX_JSSDK__?.miniProgram) {
+    return window.__WX_JSSDK__.miniProgram;
+  }
+  if (window.wx?.miniProgram) {
+    return window.wx.miniProgram;
+  }
+  try {
+    return window.parent?.wx?.miniProgram || null;
+  } catch (_e) {
+    return null;
+  }
 }
-
 function detectByGlobalHints() {
   if (typeof window === "undefined") return false;
   const env = window.__wxjs_environment;
