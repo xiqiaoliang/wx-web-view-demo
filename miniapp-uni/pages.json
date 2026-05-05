@@ -1,0 +1,38 @@
+{
+  "easycom": {
+    "autoscan": true
+  },
+  "pages": [
+    {
+      "path": "pages/webview/index",
+      "style": {
+        "navigationBarTitleText": "WebView 首页",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/register/index",
+      "style": {
+        "navigationBarTitleText": "用户注册"
+      }
+    },
+    {
+      "path": "pages/native-a/index",
+      "style": {
+        "navigationBarTitleText": "原生测试页 A"
+      }
+    },
+    {
+      "path": "pages/native-b/index",
+      "style": {
+        "navigationBarTitleText": "原生测试页 B"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "WebView 预研",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "backgroundColor": "#F8F8F8"
+  }
+}

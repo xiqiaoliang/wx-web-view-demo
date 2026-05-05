@@ -1,0 +1,22 @@
+{
+  "name": "miniapp-webview-research",
+  "appid": "__UNI__WX_WEBVIEW_DEMO",
+  "description": "微信小程序 WebView 预研（uni-app 独立工程）",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "mp-weixin": {
+    "appid": "touristappid",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "enhance": true,
+      "postcss": true,
+      "minified": true
+    },
+    "usingComponents": true,
+    "lazyCodeLoading": "requiredComponents",
+    "permission": {},
+    "requiredPrivateInfos": []
+  }
+}

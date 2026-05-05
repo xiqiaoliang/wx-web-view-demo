@@ -1,0 +1,25 @@
+{
+  "name": "h5-uni",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:h5": "uni -p h5",
+    "build:h5": "uni build -p h5"
+  },
+  "dependencies": {
+    "@vue/runtime-core": "^3.5.13",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@dcloudio/types": "^3.4.14",
+    "@dcloudio/uni-app": "3.0.0-5000720260410001",
+    "@dcloudio/vite-plugin-uni": "3.0.0-5000720260410001",
+    "vite": "5.2.8"
+  },
+  "overrides": {
+    "@vue/shared": "3.5.13",
+    "@vue/reactivity": "3.5.13",
+    "@vue/runtime-core": "3.5.13",
+    "@vue/runtime-dom": "3.5.13"
+  }
+}

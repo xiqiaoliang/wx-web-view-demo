@@ -1,0 +1,31 @@
+{
+  "easycom": {
+    "autoscan": true
+  },
+  "pages": [
+    {
+      "path": "pages/home/index",
+      "style": {
+        "navigationBarTitleText": "H5 首页"
+      }
+    },
+    {
+      "path": "pages/page-a/index",
+      "style": {
+        "navigationBarTitleText": "H5 页面 A"
+      }
+    },
+    {
+      "path": "pages/page-b/index",
+      "style": {
+        "navigationBarTitleText": "H5 页面 B"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTitleText": "WebView H5",
+    "backgroundColor": "#F5F7FA"
+  }
+}
