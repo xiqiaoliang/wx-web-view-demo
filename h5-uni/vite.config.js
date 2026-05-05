@@ -4,6 +4,10 @@ import path from "node:path";
 
 // H5 端独立构建配置：仅用于 h5 预研。
 export default defineConfig({
+  server: {
+    host: "0.0.0.0",
+    port: 5173
+  },
   resolve: {
     alias: [
       {
