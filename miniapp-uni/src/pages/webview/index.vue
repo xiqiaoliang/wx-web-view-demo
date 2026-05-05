@@ -5,6 +5,9 @@
       <view class="fallback-desc">请检查 H5 服务是否启动，或点击重试。</view>
       <button class="retry-btn" @click="reloadWebview">重试</button>
     </view>
+    <view v-else-if="slowLoading" class="loading-tip">
+      H5 页面加载中，若持续无响应请确认 `H5_BASE_URL` 可在当前环境访问。
+    </view>
     <web-view
       v-else
       :src="webviewSrc"
@@ -32,6 +35,7 @@ import { resolveBackAction } from "../../utils/backHandler";
 
 const webviewSrc = ref("");
 const loadError = ref(false);
+const slowLoading = ref(false);
 let loadingTimer = null;
 
 function parseIncomingData(payload) {
@@ -60,20 +64,25 @@ function updateSrc(route, params = {}) {
 
 function initWebview(route = WEBVIEW_HOME_ROUTE, params = {}) {
   loadError.value = false;
+  slowLoading.value = false;
   clearTimeout(loadingTimer);
   updateSrc(route, params);
+  // 部分机型/基础库在 web-view 加载成功时不会稳定触发 load，
+  // 因此这里仅展示慢加载提示，不直接判定失败。
   loadingTimer = setTimeout(() => {
-    loadError.value = true;
+    slowLoading.value = true;
   }, WEBVIEW_LOAD_TIMEOUT);
 }
 
 function handleLoad() {
   clearTimeout(loadingTimer);
+  slowLoading.value = false;
 }
 
 function handleError(error) {
   console.error("[webview] load error:", error);
   clearTimeout(loadingTimer);
+  slowLoading.value = false;
   loadError.value = true;
 }
 
@@ -83,6 +92,8 @@ function reloadWebview() {
 }
 
 function handleMessage(event) {
+  clearTimeout(loadingTimer);
+  slowLoading.value = false;
   const list = event.detail?.data || [];
   const last = list.length ? list[list.length - 1] : {};
   const payload = parseIncomingData(last);
@@ -185,5 +196,12 @@ onBackPress(() => {
   width: 280rpx;
   background: #1677ff;
   color: #fff;
+}
+.loading-tip {
+  padding: 16rpx 24rpx;
+  background: #fff8e6;
+  color: #8a5700;
+  font-size: 24rpx;
+  text-align: center;
 }
 </style>
