@@ -9,42 +9,44 @@
 
 <script setup>
 import { ref } from "vue";
-import { onLoad, onShow } from "@dcloudio/uni-app";
+import { onMounted } from "vue";
+import { useRoute, useRouter } from "vue-router";
 import { syncCurrentRoute } from "../../utils/routeSync";
 
 const from = ref("-");
+const route = useRoute();
+const router = useRouter();
 
-onLoad((query) => {
-  from.value = query.from || "-";
-});
-
-onShow(() => {
+onMounted(() => {
+  from.value = route.query.from || "-";
   syncCurrentRoute("forward", "H5 页面 B");
 });
 
 function goHome() {
-  uni.reLaunch({ url: "/pages/home/index?from=page-b" });
+  router.replace("/pages/home/index?from=page-b");
 }
 
 function goBack() {
-  uni.navigateBack({ delta: 1 });
+  router.back();
 }
 </script>
 
 <style scoped>
 .page {
-  padding: 24rpx;
+  padding: 16px;
+  max-width: 720px;
+  margin: 0 auto;
 }
 .title {
-  font-size: 34rpx;
+  font-size: 22px;
   font-weight: 600;
-  margin-bottom: 20rpx;
+  margin-bottom: 12px;
 }
 .desc {
-  margin-bottom: 20rpx;
+  margin-bottom: 12px;
   color: #666;
 }
 .btn {
-  margin-bottom: 16rpx;
+  margin-bottom: 10px;
 }
 </style>

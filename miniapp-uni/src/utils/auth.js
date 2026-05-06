@@ -108,8 +108,9 @@ export async function bootstrapAuthFlow() {
     await goRegisterPage();
   } catch (error) {
     console.error("[auth] bootstrap failed:", error);
+    const msg = String(error?.errMsg || error?.message || "");
     uni.showToast({
-      title: "登录初始化失败",
+      title: msg.includes("timeout") ? "本地服务连接超时" : "登录初始化失败",
       icon: "none"
     });
     await goRegisterPage();

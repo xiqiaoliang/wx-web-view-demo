@@ -1,4 +1,4 @@
-import { H5_BASE_URL, WEBVIEW_HOME_ROUTE } from "./constants";
+import { H5_BASE_URL, STORAGE_KEYS, WEBVIEW_HOME_ROUTE } from "./constants";
 
 function stringifyUser(user) {
   try {
@@ -10,6 +10,8 @@ function stringifyUser(user) {
 
 // 小程序向 H5 统一采用 hash 路由+query 方式传参。
 export function buildWebviewUrl({ route = WEBVIEW_HOME_ROUTE, params = {}, token = "", user = null } = {}) {
+  const override = uni.getStorageSync(STORAGE_KEYS.H5_BASE_URL_OVERRIDE);
+  const baseUrl = (override || H5_BASE_URL || "").replace(/\/$/, "");
   const merged = {
     ...params,
     token,
@@ -19,5 +21,5 @@ export function buildWebviewUrl({ route = WEBVIEW_HOME_ROUTE, params = {}, token
     .filter(([, value]) => value !== undefined && value !== null && value !== "")
     .map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(String(value))}`)
     .join("&");
-  return `${H5_BASE_URL}/#${route}${query ? `?${query}` : ""}`;
+  return `${baseUrl}/#${route}${query ? `?${query}` : ""}`;
 }

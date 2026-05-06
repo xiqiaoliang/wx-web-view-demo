@@ -14,27 +14,29 @@
 
 <script setup>
 import { computed } from "vue";
-import { onShow } from "@dcloudio/uni-app";
+import { onMounted } from "vue";
+import { useRouter } from "vue-router";
 import { getSession } from "../../utils/sessionSync";
 import { syncCurrentRoute, notifyJumpNative, notifyTokenExpired } from "../../utils/routeSync";
 import { mpNavigateTo } from "../../utils/miniProgramBridge";
 
 const session = getSession();
+const router = useRouter();
 const userText = computed(() => {
   if (!session.user) return "未获取";
   return JSON.stringify(session.user);
 });
 
-onShow(() => {
+onMounted(() => {
   syncCurrentRoute("forward", "H5 首页");
 });
 
 function goPageA() {
-  uni.navigateTo({ url: "/pages/page-a/index?from=home" });
+  router.push("/pages/page-a/index?from=home");
 }
 
 function goPageB() {
-  uni.navigateTo({ url: "/pages/page-b/index?from=home" });
+  router.push("/pages/page-b/index?from=home");
 }
 
 async function goNativeA() {
@@ -49,24 +51,30 @@ function reportTokenExpired() {
 
 <style scoped>
 .page {
-  padding: 24rpx;
+  padding: 16px;
+  max-width: 720px;
+  margin: 0 auto;
 }
 .title {
-  font-size: 34rpx;
+  font-size: 22px;
   font-weight: 600;
-  margin-bottom: 20rpx;
+  margin-bottom: 12px;
 }
 .card {
   background: #fff;
-  border-radius: 16rpx;
-  padding: 20rpx;
-  margin-bottom: 20rpx;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid #e8e8e8;
+  line-height: 1.5;
+  word-break: break-all;
 }
 .btn {
-  margin-bottom: 16rpx;
+  margin-bottom: 10px;
 }
 .danger {
   background: #ffe9e9;
   color: #ba1a1a;
+  border-color: #ffcaca;
 }
 </style>

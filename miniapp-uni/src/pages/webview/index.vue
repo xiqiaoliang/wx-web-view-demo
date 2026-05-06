@@ -3,6 +3,7 @@
     <view v-if="loadError" class="fallback">
       <view class="fallback-title">页面加载失败</view>
       <view class="fallback-desc">请检查 H5 服务是否启动，或点击重试。</view>
+      <view class="fallback-url">{{ webviewSrc }}</view>
       <button class="retry-btn" @click="reloadWebview">重试</button>
     </view>
     <view v-else-if="slowLoading" class="loading-tip">
@@ -196,6 +197,12 @@ onBackPress(() => {
   width: 280rpx;
   background: #1677ff;
   color: #fff;
+}
+.fallback-url {
+  margin: 0 0 24rpx;
+  font-size: 22rpx;
+  color: #999;
+  word-break: break-all;
 }
 .loading-tip {
   padding: 16rpx 24rpx;
